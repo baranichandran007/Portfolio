@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Barani Chandran S</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #475569;
+            --accent: #0ea5e9;
+            --border: #e2e8f0;
+            --bg-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary);
+            background-color: #f1f5f9;
+            line-height: 1.5;
+            padding: 40px 20px;
+        }
+
+        .resume-page {
+            background: #ffffff;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            position: relative;
+        }
+
+        /* Toolbar for actions */
+        .resume-actions {
+            max-width: 850px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-action:hover {
+            background-color: var(--accent);
+        }
+
+        .btn-back {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-back:hover {
+            background-color: var(--bg-light);
+            color: var(--primary);
+        }
+
+        /* Header Styles */
+        header {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        .header-title h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .header-title h2 {
+            font-size: 1.15rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-item i {
+            color: var(--accent);
+            width: 16px;
+        }
+
+        .contact-item a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        /* Section Layout */
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title i {
+            color: var(--accent);
+        }
+
+        section {
+            margin-bottom: 25px;
+        }
+
+        p.objective {
+            color: var(--secondary);
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* Grid layouts */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* Education & Experience Timeline */
+        .timeline-entry {
+            margin-bottom: 15px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .timeline-sub {
+            display: flex;
+            justify-content: space-between;
+            color: var(--secondary);
+            font-size: 0.88rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-desc {
+            font-size: 0.88rem;
+            color: var(--secondary);
+        }
+
+        .timeline-grade {
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.88rem;
+        }
+
+        /* Skills layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .skills-category h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 4px;
+        }
+
+        .skills-list {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            list-style: square;
+            padding-left: 18px;
+        }
+
+        .skills-list li {
+            margin-bottom: 3px;
+        }
+
+        /* Project Cards */
+        .project-entry {
+            margin-bottom: 15px;
+        }
+
+        .project-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+
+        .project-tech {
+            font-size: 0.8rem;
+            font-family: monospace;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .project-desc {
+            font-size: 0.88rem;
+            color: var(--secondary);
+            text-align: justify;
+        }
+
+        /* Certifications & Interests */
+        .simple-list {
+            font-size: 0.88rem;
+            color: var(--secondary);
+            padding-left: 18px;
+        }
+
+        .simple-list li {
+            margin-bottom: 6px;
+        }
+
+        .simple-list strong {
+            color: var(--primary);
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .resume-page {
+                box-shadow: none;
+                padding: 0;
+                border-radius: 0;
+            }
+            .resume-actions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Actions toolbar -->
+    <div class="resume-actions">
+        <a href="index.html" class="btn-action btn-back"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+        <button onclick="window.print()" class="btn-action"><i class="fas fa-print"></i> Print / Save as PDF</button>
+    </div>
+
+    <!-- Main Resume Page -->
+    <div class="resume-page">
+        
+        <header>
+            <div class="header-title">
+                <h1>Barani Chandran S</h1>
+                <h2>Electrical &amp; Electronics Engineering Student</h2>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+91 95003 41364</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span><a href="mailto:BaraniChandran111@gmail.com">BaraniChandran111@gmail.com</a></span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Vellore, Tamil Nadu, India</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope-open"></i>
+                    <span><a href="mailto:25ee007@rmkec.ac.in">25ee007@rmkec.ac.in</a></span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <span><a href="https://github.com/25ee009-collab" target="_blank">github.com/25ee009-collab</a></span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <span><a href="https://www.linkedin.com/in/varsa-govintharaj-9b425841b/" target="_blank">linkedin.com/in/varsa-govintharaj</a></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Career Objective -->
+        <section>
+            <h3 class="section-title"><i class="fas fa-bullseye"></i> Career Objective</h3>
+            <p class="objective">
+                To secure an internship or entry-level position where I can apply my technical knowledge, enhance my engineering skills, and contribute to innovative projects while continuously learning and growing professionally.
+            </p>
+        </section>
+
+        <!-- Education section -->
+        <section>
+            <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h3>
+            
+            <div class="timeline-entry">
+                <div class="timeline-header">
+                    <span>Bachelor of Engineering (B.E.) in Electrical &amp; Electronics Engineering</span>
+                    <span>2025 – 2029</span>
+                </div>
+                <div class="timeline-sub">
+                    <span>RMK Engineering College</span>
+                    <span class="timeline-grade">CGPA: 9.1</span>
+                </div>
+            </div>
+
+            <div class="timeline-entry">
+                <div class="timeline-header">
+                    <span>Higher Secondary Certificate (HSC) - 12th Matric</span>
+                    <span>2025</span>
+                </div>
+                <div class="timeline-sub">
+                    <span>Lakshmi Garden Matric Higher Secondary School, Virudhunagar</span>
+                    <span class="timeline-grade">92%</span>
+                </div>
+            </div>
+
+            <div class="timeline-entry">
+                <div class="timeline-header">
+                    <span>Secondary School Leaving Certificate (SSLC) - 10th Matric</span>
+                    <span>2023</span>
+                </div>
+                <div class="timeline-sub">
+                    <span>Lakshmi Garden Matric Higher Secondary School, Virudhunagar</span>
+                    <span class="timeline-grade">92%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Split Grid for Skills and Projects -->
+        <div class="grid-2col">
+            
+            <!-- Left: Skills -->
+            <section>
+                <h3 class="section-title"><i class="fas fa-tools"></i> Technical Skills</h3>
+                <div class="skills-grid">
+                    <div class="skills-category">
+                        <h4>Languages</h4>
+                        <ul class="skills-list">
+                            <li>Python</li>
+                            <li>Java</li>
+                            <li>C Programming</li>
+                            <li>C++</li>
+                        </ul>
+                    </div>
+                    <div class="skills-category">
+                        <h4>Web Technologies</h4>
+                        <ul class="skills-list">
+                            <li>HTML5 / CSS3</li>
+                            <li>JavaScript</li>
+                            <li>Bootstrap</li>
+                        </ul>
+                    </div>
+                    <div class="skills-category" style="grid-column: span 2; margin-top: 10px;">
+                        <h4>Engineering Interests</h4>
+                        <ul class="skills-list" style="display: grid; grid-template-columns: 1fr 1fr;">
+                            <li>Embedded Systems</li>
+                            <li>Internet of Things (IoT)</li>
+                            <li>Automation Systems</li>
+                            <li>AI-based Projects</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Projects -->
+            <section>
+                <h3 class="section-title"><i class="fas fa-project-diagram"></i> Key Projects</h3>
+                
+                <div class="project-entry">
+                    <div class="project-title">AI Sign Language Translator</div>
+                    <div class="project-tech">Python, OpenCV, Computer Vision, AI</div>
+                    <p class="project-desc">
+                        Built a software translation model converting hand gestures in video capture inputs into localized text and speech outputs dynamically.
+                    </p>
+                </div>
+
+                <div class="project-entry">
+                    <div class="project-title">Smart IoT Node Controller</div>
+                    <div class="project-tech">Embedded C, ESP32, MQTT Broker</div>
+                    <p class="project-desc">
+                        Created micro-controller node telemetry logging load dynamics and thermal outputs to remote dashboard interfaces.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Certifications and Soft Traits -->
+        <div class="grid-2col" style="margin-top: 10px;">
+            
+            <!-- Left: Certifications -->
+            <section>
+                <h3 class="section-title"><i class="fas fa-award"></i> Certifications</h3>
+                <ul class="simple-list">
+                    <li><strong>NPTEL:</strong> C++ Practical - Organogram in C++</li>
+                    <li><strong>NPTEL:</strong> Machine Learning with C++</li>
+                    <li><strong>CODESOFT:</strong> C++ Programming</li>
+                </ul>
+            </section>
+
+            <!-- Right: Interests & Traits -->
+            <section>
+                <h3 class="section-title"><i class="fas fa-user-tag"></i> Professional Traits</h3>
+                <ul class="simple-list">
+                    <li>Quick Learner &amp; Adaptability</li>
+                    <li>Strong Problem-Solving Skills</li>
+                    <li>Team Player &amp; Communication</li>
+                    <li>Time Management</li>
+                </ul>
+            </section>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
